@@ -1,0 +1,82 @@
+.
+├── components.json
+├── eslint.config.js
+├── index.html
+├── jsconfig.json
+├── package.json
+├── package-lock.json
+├── public
+│   ├── favicon.svg
+│   └── icons.svg
+├── README.md
+├── src
+│   ├── api
+│   │   ├── auth.js
+│   │   ├── axios.js
+│   │   ├── bookmarks.js
+│   │   ├── categories.js
+│   │   ├── folders.js
+│   │   └── profile.js
+│   ├── App.css
+│   ├── App.jsx
+│   ├── AppPages
+│   │   ├── Feed.jsx
+│   │   ├── Profile.jsx
+│   │   └── Test.jsx
+│   ├── assets
+│   │   ├── color
+│   │   ├── hero.png
+│   │   ├── lynk2048.png
+│   │   ├── Lynk-Card.svg
+│   │   ├── lynk-color.png
+│   │   ├── lynk-color.svg
+│   │   └── Lynk.svg
+│   ├── AuthPages
+│   │   ├── ForgetPassword.jsx
+│   │   ├── Login.jsx
+│   │   ├── ResetPassword.jsx
+│   │   └── Sign.jsx
+│   ├── components
+│   │   ├── AddLinkModal.jsx
+│   │   ├── AppSider.jsx
+│   │   ├── Button.jsx
+│   │   ├── CategorySelectModal.jsx
+│   │   ├── CreateFolderModal.jsx
+│   │   ├── FolderCard.jsx
+│   │   ├── Input.jsx
+│   │   ├── InstantLinkBar.jsx
+│   │   ├── LinkCard.jsx
+│   │   ├── Modal.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── ThemeProvider.tsx
+│   │   └── ui
+│   │       ├── animated-tooltip.jsx
+│   │       ├── button.jsx
+│   │       ├── card.jsx
+│   │       ├── combobox.jsx
+│   │       ├── dropdown-menu.jsx
+│   │       ├── folder.jsx
+│   │       ├── glass-card.jsx
+│   │       ├── input-group.jsx
+│   │       ├── input.jsx
+│   │       ├── label.jsx
+│   │       ├── separator.jsx
+│   │       ├── sheet.jsx
+│   │       ├── sidebar.jsx
+│   │       ├── skeleton.jsx
+│   │       ├── textarea.jsx
+│   │       └── tooltip.jsx
+│   ├── context
+│   │   └── AuthContext.jsx
+│   ├── hooks
+│   │   └── use-mobile.js
+│   ├── index.css
+│   ├── Layouts
+│   │   └── Mainlayout.jsx
+│   ├── lib
+│   │   └── utils.js
+│   └── main.jsx
+├── structure.txt
+└── vite.config.js
+
+13 directories, 67 files

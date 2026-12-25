@@ -1,0 +1,6 @@
+import api from "./axios";
+
+export const updateProfile = async (data) => {
+    const response = await api.patch("/profile", data);
+    return response.data;
+};
