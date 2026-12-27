@@ -40,18 +40,34 @@ export function Folder({
   }
 
   function onPointerMove(e) {
-    if (reduce || e.pointerType !== "mouse") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    px.set(((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * 7);
-    py.set(((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)) * 5);
+  if (reduce) return;
+
+  const rect = e.currentTarget.getBoundingClientRect();
+
+  if (e.pointerType === "mouse") {
+    px.set(
+      ((e.clientX - (rect.left + rect.width / 2)) /
+        (rect.width / 2)) * 7
+    );
+
+    py.set(
+      ((e.clientY - (rect.top + rect.height / 2)) /
+        (rect.height / 2)) * 5
+    );
   }
 
-  function onPointerLeave() {
-    setHovered(false);
-    setQuiet(false);
+  if (e.pointerType === "touch") {
     px.set(0);
-    py.set(0);
+    py.set(-3);
   }
+}
+
+  function onPointerLeave() {
+  setHovered(false);
+  setQuiet(false);
+  px.set(0);
+  py.set(0);
+}
 
   const spring = reduce ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 22 };
 
@@ -64,7 +80,7 @@ export function Folder({
       onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={onPointerLeave}
       onPointerMove={onPointerMove}
-      className={`relative inline-block shrink-0 rounded-2xl ${className}`}
+      className={`touch-manipulation active:scale-[0.97] transition-transform duration-200 relative inline-block shrink-0 rounded-2xl ${className}`}
       style={{ width: W * size, height: H * size }}
     >
       <span
