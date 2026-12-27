@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import MainLayout from "./Layouts/Mainlayout";
-
+import Maintenance from "./components/Maintainance";
 import ForgotPassword from "./AuthPages/ForgetPassword";
 import Login from "./AuthPages/Login";
 import Signup from "./AuthPages/Sign";
@@ -21,6 +21,9 @@ function App() {
     );
   }
 
+  if (import.meta.env.VITE_MAINTENANCE_MODE === "true") {
+    return <Maintenance />;
+  }
   return (
     <Routes>
       {/* Public routes */}
@@ -39,7 +42,11 @@ function App() {
       />
 
       {/* Protected application */}
-      <Route element={isAuthenticated ? <MainLayout /> : <Navigate to="/login" replace />}>
+      <Route
+        element={
+          isAuthenticated ? <MainLayout /> : <Navigate to="/login" replace />
+        }
+      >
         <Route path="/Feed" element={<Feed />} />
         <Route path="/links" element={<Feed />} />
         <Route path="/Profile" element={<Profile />} />
@@ -48,9 +55,7 @@ function App() {
       {/* Default route */}
       <Route
         path="*"
-        element={
-          <Navigate to={isAuthenticated ? "/Feed" : "/login"} replace />
-        }
+        element={<Navigate to={isAuthenticated ? "/Feed" : "/login"} replace />}
       />
     </Routes>
   );
