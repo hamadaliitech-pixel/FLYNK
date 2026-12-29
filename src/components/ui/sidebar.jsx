@@ -24,7 +24,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { PanelLeftIcon } from "lucide-react";
-
+import { GlassCard } from "./glass-card";
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "16rem";
@@ -230,7 +230,7 @@ function Sidebar({
 }
 
 function SidebarTrigger({
-   className,
+  className,
   onClick,
   searchQuery,
   setSearchQuery,
@@ -240,31 +240,41 @@ function SidebarTrigger({
   const { toggleSidebar } = useSidebar();
 
   return (
-    <div className="sticky top-0 z-50 w-full flex items-center justify-between gap-2 px-2 bg-[#F3EEE3]">
-  <Button
-    data-sidebar="trigger"
-    data-slot="sidebar-trigger"
-    size="icon-lg"
-    className={cn(className)}
-    onClick={(event) => {
-      onClick?.(event);
-      toggleSidebar();
-    }}
-    {...props}
-  >
-    <PanelLeftIcon className="text-black" size={20} />
-    <span className="sr-only">Toggle Sidebar</span>
-  </Button>
+    <GlassCard
+      blur={18}
+      saturation={1.6}
+      tint="#F3EEE3"
+      opacity={0.12}
+      borderOpacity={0.2}
+      shine={true}
+      radius={0}
+      className="sticky top-0 z-50 w-full flex items-center justify-between gap-2 px-2"
+    >
+      <Button
+        data-sidebar="trigger"
+        data-slot="sidebar-trigger"
+        size="icon-lg"
+        className={cn(className)}
+        onClick={(event) => {
+          onClick?.(event);
+          toggleSidebar();
+        }}
+        {...props}
+      >
+        <PanelLeftIcon className="text-black" size={20} />
+        <span className="sr-only">Toggle Sidebar</span>
+      </Button>
 
-  <Globalsearch
-    searchQuery={searchQuery}
-    setSearchQuery={setSearchQuery}
-    searchResults={searchResults}
-  />
+      <Globalsearch
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        searchResults={searchResults}
+      />
 
-  <span></span>
-  <img src={lynk} alt="Lynk Logo" className="sm:hidden w-16 p-2" />
-</div>
+      <span></span>
+
+      <img src={lynk} alt="Lynk Logo" className="sm:hidden w-16 p-2" />
+    </GlassCard>
   );
 }
 

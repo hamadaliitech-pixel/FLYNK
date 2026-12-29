@@ -65,7 +65,7 @@ export function GlassCard({
         background: glass ? rgba(tint, a) : `linear-gradient(${rgba(tint, Math.min(1, a + 0.1))}, ${rgba(tint, Math.min(1, a + 0.1))}), rgba(23,20,18,0.92)`,
         backdropFilter: glass ? filter : undefined,
         WebkitBackdropFilter: glass ? filter : undefined,
-        boxShadow: `inset 0 1px 0 ${rgba("#ffffff", Math.min(1, b + 0.12))}, inset 0 0 0 1px ${rgba("#ffffff", b)}, 0 24px 60px -24px rgba(0,0,0,0.65)`,
+        boxShadow: `inset 0 1px 0 ${rgba("#ffffff", Math.min(1, b + 0.12))}, inset 0 0 0 1px ${rgba("#ffffff", b)}, 0 10px 15px -24px rgba(0,0,0,0.65)`,
         ...style,
       }}
     >

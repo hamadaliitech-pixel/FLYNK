@@ -234,6 +234,23 @@ function Feed() {
       setError(err.response?.data?.message || "Failed to delete folder");
     }
   };
+  //Show updated folders right up
+  const sortedFolders = [...folders].sort((a, b) => {
+  const getLatestActivity = (folder) => {
+    const dates = [
+      new Date(folder.createdAt).getTime(),
+      new Date(folder.updatedAt).getTime(),
+      ...(folder.bookmarks || []).flatMap((bookmark) => [
+        new Date(bookmark.createdAt).getTime(),
+        new Date(bookmark.updatedAt).getTime(),
+      ]),
+    ];
+
+    return Math.max(...dates.filter(Number.isFinite));
+  };
+
+  return getLatestActivity(b) - getLatestActivity(a);
+});
 
   const handleCreateCategory = async (title) => {
     try {
@@ -348,6 +365,22 @@ function Feed() {
       throw err;
     }
   };
+  //Sort Bookmarks by latest activity (createdAt or updatedAt)
+ const sortedBookmarks = [...displayedBookmarks].sort((a, b) => {
+  // Pinned bookmarks always come first
+  if (a.isPinned !== b.isPinned) {
+    return a.isPinned ? -1 : 1;
+  }
+
+  // Within each group, sort by latest activity
+  const getLatestActivity = (bookmark) =>
+    Math.max(
+      new Date(bookmark.createdAt || 0).getTime(),
+      new Date(bookmark.updatedAt || 0).getTime()
+    );
+
+  return getLatestActivity(b) - getLatestActivity(a);
+});
 
   // Drag and Drop handlers
   const handleDragStart = (e, bookmarkId) => {
@@ -551,7 +584,7 @@ function Feed() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {displayedBookmarks.map((bm) => {
+                  {sortedBookmarks.map((bm) => {
                     const categoryName =
                       typeof bm.category === "object" && bm.category !== null
                         ? bm.category.title
@@ -640,7 +673,7 @@ function Feed() {
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                  {filteredFolders.map((fld) => {
+                  {sortedFolders.map((fld) => {
                     const count = bookmarks.filter((b) => {
                       const fId =
                         typeof b.folder === "object" && b.folder !== null

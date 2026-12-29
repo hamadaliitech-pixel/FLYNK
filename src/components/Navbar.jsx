@@ -5,7 +5,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-
+import { GlassCard } from "./ui/glass-card";
 // Use your existing backend API URL/configuration here
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
@@ -52,7 +52,16 @@ function Navbar({ searchQuery, setSearchQuery, setSearchResults }) {
   }, [searchQuery, setSearchResults]);
 
   return (
-    <div className="sticky bottom-5 z-10 mx-auto my-5 flex w-full items-center justify-center gap-4 sm:w-1/2">
+    <GlassCard
+      blur={18}
+      saturation={1.6}
+      tint="#F3EEE3"
+      opacity={0.12}
+      borderOpacity={0.2}
+      shine={true}
+      radius={50}
+      className="sticky bottom-5 z-10 mx-auto my-5 flex w-full items-center justify-center gap-4 sm:w-1/2 p-3"
+    >
       <div className="w-full rounded-full p-3">
         <div className="lynk-search overflow-hidden rounded-full p-2">
           <div className="lynk-search-inner w-full rounded-full p-3">
@@ -70,7 +79,7 @@ function Navbar({ searchQuery, setSearchQuery, setSearchResults }) {
           </div>
         </div>
       </div>
-    </div>
+    </GlassCard>
   );
 }
 

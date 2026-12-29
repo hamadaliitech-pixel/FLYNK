@@ -75,7 +75,7 @@ function CategorySelectModal({
       title="Manage categories"
       zIndex={zIndex}
     >
-      <div className="h-[min(40vh,560px)] flex flex-col min-h-0 gap-2">
+      <div className="h-[min(70vh,560px)] flex flex-col min-h-0 gap-2">
 
         {/* Header */}
         <div className="shrink-0">
