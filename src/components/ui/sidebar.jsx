@@ -9,7 +9,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "./button.jsx";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import Globalsearch from "@/components/Globalsearch.jsx";
+import Globalsearch from "../Globalsearch";
 import {
   Sheet,
   SheetContent,
@@ -265,11 +265,7 @@ function SidebarTrigger({
         <span className="sr-only">Toggle Sidebar</span>
       </Button>
 
-      <Globalsearch
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        searchResults={searchResults}
-      />
+      <Globalsearch searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
       <span></span>
 

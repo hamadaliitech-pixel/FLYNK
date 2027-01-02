@@ -26,6 +26,7 @@ function Navbar({ searchQuery, setSearchQuery, setSearchResults }) {
 
     const timer = setTimeout(async () => {
       try {
+        console.log("FETCH STARTED");
         const response = await fetch(
           `${API_URL}/search?q=${encodeURIComponent(q)}`,
           {
@@ -44,7 +45,8 @@ function Navbar({ searchQuery, setSearchQuery, setSearchResults }) {
         }
       }
     }, 300);
-
+    console.log("QUERY:", q);
+console.log("SETTER:", typeof setSearchResults);
     return () => {
       clearTimeout(timer);
       controller.abort();
